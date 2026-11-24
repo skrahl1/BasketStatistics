@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "135693925489",
+    "project_id": "basketstatistics-4b83c",
+    "storage_bucket": "basketstatistics-4b83c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:135693925489:android:ec3d4dc4b1dc80031bafd0",
+        "android_client_info": {
+          "package_name": "com.skrahl.basketstatistics"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDIFwgV6E-nox3NgYfWZPfMa_dwqmEo8MU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
