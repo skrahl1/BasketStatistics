@@ -103,3 +103,10 @@ Ficha e Intents: Tocar un jugador en el listado para abrir su ficha, cargar una 
 SQLite Offline: Ingresar a Partidos (Offline), registrar un partido usando RadioButton, CheckBox y RatingBar, cerrar la app sin internet y volver a abrirla para verificar persistencia.
 
 Cancha Pro: Iniciar el reloj de 24s (verificar ProgressBar y audio de silbato/chicharra), agitar el teléfono para sortear un desafío MVP y presionar Ubicar mi cancha para aceptar permisos GPS y ver el marcador en el mapa.
+
+Capturas de pantalla (evidencia)
+
+<img width="717" height="1600" alt="WhatsApp Image 2026-12-01 at 11 37 29 (1)" src="https://github.com/user-attachments/assets/db113c14-2cc6-4e9c-a00e-703d9a4551bd" />
+<img width="784" height="1599" alt="WhatsApp Image 2026-12-01 at 11 37 29" src="https://github.com/user-attachments/assets/76311af0-7e76-4a58-a851-25db5f57ab1e" />
+<img width="540" height="1098" alt="WhatsApp Image 2026-12-01 at 11 10 34 (1)" src="https://github.com/user-attachments/assets/009795fa-e714-420f-ba52-1b0cd31a81e5" />
+<img width="540" height="1102" alt="WhatsApp Image 2026-12-01 at 11 10 34" src="https://github.com/user-attachments/assets/47586318-547b-4ec4-a996-e29aa6572c87" />
