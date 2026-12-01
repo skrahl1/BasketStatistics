@@ -39,6 +39,10 @@
             android:exported="false" />
 
         <activity
+            android:name=".PartidosActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".CanchaEntrenamientoActivity"
             android:exported="false" />
     </application>
