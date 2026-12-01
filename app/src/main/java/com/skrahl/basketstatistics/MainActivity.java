@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.ArrayAdapter;
+import android.widget.ProgressBar;
 import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -23,7 +24,9 @@ import com.skrahl.basketstatistics.adapter.JugadorAdapter;
 import com.skrahl.basketstatistics.model.Jugador;
 import com.skrahl.basketstatistics.repository.JugadorRepositorio;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -33,8 +36,12 @@ public class MainActivity extends AppCompatActivity {
     private JugadorAdapter adapter;
 
     private TextView tvContador;
+    private TextView tvPromedioEquipo;
+    private TextView tvLiderEquipo;
     private TextView tvVacio;
+    private ProgressBar pbCargando;
 
+    private final List<Jugador> listaActual = new ArrayList<>();
     private final String[] posiciones = {"Base", "Escolta", "Alero", "Ala-Pívot", "Pívot"};
 
     @Override
@@ -55,13 +62,26 @@ public class MainActivity extends AppCompatActivity {
         TextView tvUsuarioCorreo = findViewById(R.id.tvUsuarioCorreo);
         MaterialButton btnCerrarSesion = findViewById(R.id.btnCerrarSesion);
         tvContador = findViewById(R.id.tvContador);
+        tvPromedioEquipo = findViewById(R.id.tvPromedioEquipo);
+        tvLiderEquipo = findViewById(R.id.tvLiderEquipo);
         tvVacio = findViewById(R.id.tvVacio);
+        pbCargando = findViewById(R.id.pbCargandoMain);
         RecyclerView rvJugadores = findViewById(R.id.rvJugadores);
         FloatingActionButton fabAgregar = findViewById(R.id.fabAgregar);
 
         tvUsuarioCorreo.setText("Conectado: " + usuarioActual.getEmail());
 
         adapter = new JugadorAdapter(new JugadorAdapter.OnJugadorAccionListener() {
+            @Override
+            public void onVerDetalle(Jugador jugador) {
+                Intent intent = new Intent(MainActivity.this, DetalleJugadorActivity.class);
+                intent.putExtra(DetalleJugadorActivity.EXTRA_NOMBRE, jugador.getNombre());
+                intent.putExtra(DetalleJugadorActivity.EXTRA_DORSAL, jugador.getDorsal());
+                intent.putExtra(DetalleJugadorActivity.EXTRA_POSICION, jugador.getPosicion());
+                intent.putExtra(DetalleJugadorActivity.EXTRA_PUNTOS, jugador.getPuntosPromedio());
+                startActivity(intent);
+            }
+
             @Override
             public void onEditar(Jugador jugador) {
                 mostrarDialogoJugador(jugador);
@@ -78,6 +98,13 @@ public class MainActivity extends AppCompatActivity {
 
         fabAgregar.setOnClickListener(v -> mostrarDialogoJugador(null));
 
+        findViewById(R.id.btnIrPartidos).setOnClickListener(v ->
+                startActivity(new Intent(MainActivity.this, PartidosActivity.class))
+        );
+        findViewById(R.id.btnIrCancha).setOnClickListener(v ->
+                startActivity(new Intent(MainActivity.this, CanchaEntrenamientoActivity.class))
+        );
+
         btnCerrarSesion.setOnClickListener(v -> {
             mAuth.signOut();
             Toast.makeText(this, "Sesión cerrada", Toast.LENGTH_SHORT).show();
@@ -88,19 +115,44 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void cargarJugadores() {
+        pbCargando.setVisibility(View.VISIBLE);
         repositorio.obtenerPorUsuario(usuarioActual.getUid(), new JugadorRepositorio.ListaCallback() {
             @Override
             public void onExito(List<Jugador> jugadores) {
+                pbCargando.setVisibility(View.GONE);
+                listaActual.clear();
+                listaActual.addAll(jugadores);
                 adapter.actualizarLista(jugadores);
-                tvContador.setText("Jugadores registrados: " + jugadores.size());
+                actualizarResumenEquipo(jugadores);
                 tvVacio.setVisibility(jugadores.isEmpty() ? View.VISIBLE : View.GONE);
             }
 
             @Override
             public void onError(String mensaje) {
+                pbCargando.setVisibility(View.GONE);
                 Toast.makeText(MainActivity.this, "Error al cargar datos: " + mensaje, Toast.LENGTH_LONG).show();
             }
         });
+    }
+
+    private void actualizarResumenEquipo(List<Jugador> jugadores) {
+        tvContador.setText(String.valueOf(jugadores.size()));
+        if (jugadores.isEmpty()) {
+            tvPromedioEquipo.setText("0.0 PPG");
+            tvLiderEquipo.setText("—");
+            return;
+        }
+        double suma = 0;
+        Jugador lider = jugadores.get(0);
+        for (Jugador j : jugadores) {
+            suma += j.getPuntosPromedio();
+            if (j.getPuntosPromedio() > lider.getPuntosPromedio()) {
+                lider = j;
+            }
+        }
+        double promedio = suma / jugadores.size();
+        tvPromedioEquipo.setText(String.format(Locale.US, "%.1f PPG", promedio));
+        tvLiderEquipo.setText("#" + lider.getDorsal() + " " + lider.getNombre());
     }
 
     private void mostrarDialogoJugador(Jugador jugadorEditar) {
@@ -164,11 +216,21 @@ public class MainActivity extends AppCompatActivity {
                 return;
             }
 
+            // Validación de dorsal duplicado en el plantel
+            for (Jugador j : listaActual) {
+                boolean mismoJugador = esEdicion && j.getId() != null && j.getId().equals(jugadorEditar.getId());
+                if (!mismoJugador && j.getDorsal() == dorsal) {
+                    etDorsal.setError("El dorsal #" + dorsal + " ya lo usa " + j.getNombre());
+                    etDorsal.requestFocus();
+                    return;
+                }
+            }
+
             double puntos;
             try {
                 puntos = Double.parseDouble(puntosStr);
-                if (puntos < 0) {
-                    etPuntos.setError("No puede ser negativo");
+                if (puntos < 0 || puntos > 100) {
+                    etPuntos.setError("Debe estar entre 0 y 100");
                     etPuntos.requestFocus();
                     return;
                 }
