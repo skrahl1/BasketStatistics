@@ -48,13 +48,18 @@
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="Correo electrónico">
+                    android:hint="Correo electrónico"
+                    android:textColorHint="#64748B"
+                    app:boxStrokeColor="@color/accent_purple"
+                    app:hintTextColor="@color/accent_purple">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/etCorreoRegistro"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:inputType="textEmailAddress" />
+                        android:inputType="textEmailAddress"
+                        android:textColor="@color/text_primary"
+                        android:textColorHint="#64748B" />
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <com.google.android.material.textfield.TextInputLayout
@@ -63,13 +68,19 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
                     android:hint="Contraseña (mín. 6 caracteres)"
-                    app:endIconMode="password_toggle">
+                    android:textColorHint="#64748B"
+                    app:boxStrokeColor="@color/accent_purple"
+                    app:endIconMode="password_toggle"
+                    app:endIconTint="#475569"
+                    app:hintTextColor="@color/accent_purple">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/etClaveRegistro"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:inputType="textPassword" />
+                        android:inputType="textPassword"
+                        android:textColor="@color/text_primary"
+                        android:textColorHint="#64748B" />
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <com.google.android.material.textfield.TextInputLayout
@@ -78,13 +89,19 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
                     android:hint="Confirmar contraseña"
-                    app:endIconMode="password_toggle">
+                    android:textColorHint="#64748B"
+                    app:boxStrokeColor="@color/accent_purple"
+                    app:endIconMode="password_toggle"
+                    app:endIconTint="#475569"
+                    app:hintTextColor="@color/accent_purple">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/etConfirmarClave"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:inputType="textPassword" />
+                        android:inputType="textPassword"
+                        android:textColor="@color/text_primary"
+                        android:textColorHint="#64748B" />
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <com.google.android.material.button.MaterialButton
@@ -94,6 +111,7 @@
                     android:layout_marginTop="20dp"
                     android:text="Registrarme"
                     android:textAllCaps="false"
+                    android:textColor="@color/white"
                     android:textSize="16sp"
                     app:backgroundTint="@color/accent_purple"
                     app:cornerRadius="10dp" />
